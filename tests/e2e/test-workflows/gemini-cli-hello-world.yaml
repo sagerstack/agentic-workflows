@@ -1,0 +1,21 @@
+name: "Gemini CLI Hello World Test"
+
+inputs: []
+
+settings:
+  execution_mode: "single"
+  max_iterations: 1
+  max_duration: 300
+  max_duration_type: "seconds"
+
+steps:
+  - id: "gemini_hello_world"
+    name: "Gemini CLI Hello World"
+    prompt: "Hello world! Please share 1 interesting fact of the day. Keep it engaging and informative."
+    agent: "gemini_cli"
+    model: "gemini-1.5-flash"
+    timeout: 60
+    outputs:
+      - type: "raw-text"
+        required: true
+        description: "Gemini CLI response with interesting fact"

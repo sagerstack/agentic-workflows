@@ -1,0 +1,21 @@
+name: "Claude CLI Hello World Test"
+
+inputs: []
+
+settings:
+  execution_mode: "single"
+  max_iterations: 1
+  max_duration: 300
+  max_duration_type: "seconds"
+
+steps:
+  - id: "claude_hello_world"
+    name: "Claude CLI Hello World"
+    prompt: "Hello world! Please share 1 interesting fact of the day. Keep it engaging and informative."
+    agent: "claude_cli"
+    model: "sonnet"
+    timeout: 60
+    outputs:
+      - type: "raw-text"
+        required: true
+        description: "Claude CLI response with interesting fact"

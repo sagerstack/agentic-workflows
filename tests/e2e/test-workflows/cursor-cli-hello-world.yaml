@@ -1,0 +1,21 @@
+name: "Cursor CLI Hello World Test"
+
+inputs: []
+
+settings:
+  execution_mode: "single"
+  max_iterations: 1
+  max_duration: 300
+  max_duration_type: "seconds"
+
+steps:
+  - id: "cursor_hello_world"
+    name: "Cursor CLI Hello World"
+    prompt: "Hello world! Please share 1 interesting fact of the day. Keep it engaging and informative."
+    agent: "cursor_cli"
+    model: "auto"
+    timeout: 60
+    outputs:
+      - type: "raw-text"
+        required: true
+        description: "Cursor CLI response with interesting fact"

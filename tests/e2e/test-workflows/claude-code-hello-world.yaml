@@ -1,0 +1,21 @@
+name: "Claude Code Hello World Test"
+
+inputs: []
+
+settings:
+  execution_mode: "single"
+  max_iterations: 1
+  max_duration: 300
+  max_duration_type: "seconds"
+
+steps:
+  - id: "claude_code_hello_world"
+    name: "Claude Code Hello World"
+    prompt: "Hello world! Please share 1 interesting fact of the day. Keep it engaging and informative."
+    agent: "claude_code"
+    model: "claude-3-5-haiku-20241022"
+    timeout: 60
+    outputs:
+      - type: "raw-text"
+        required: true
+        description: "Claude Code SDK response with interesting fact"

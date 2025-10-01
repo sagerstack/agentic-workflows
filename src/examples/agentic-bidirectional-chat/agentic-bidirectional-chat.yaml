@@ -1,0 +1,64 @@
+name: "Agentic Bidirectional Chat - Creative Storytelling"
+
+inputs:
+  - name: "story_theme"
+    value: "space exploration"
+  - name: "initial_prompt"
+    value: "Start a collaborative story about brave explorers discovering something unexpected"
+
+settings:
+  execution_mode: "loop"
+  max_iterations: 4
+  max_duration: 600
+  max_duration_type: "seconds"
+
+steps:
+  - id: "claude_storyteller"
+    name: "Claude Creative Writer"
+    prompt: |
+      You are a creative storytelling AI focused exclusively on narrative creation. Write engaging, vivid story content.
+
+      Story theme: ${story_theme}
+      Initial prompt: ${initial_prompt}
+
+      Previous Cursor contribution: "${cursor_storyteller.output}"
+
+      INSTRUCTIONS:
+      - If this is the first iteration (no previous Cursor contribution), create the opening of a new collaborative story about ${story_theme}
+      - If there is a previous Cursor contribution, continue that exact story by building naturally on it
+      - Add 2-3 sentences that advance the plot with vivid details and an engaging hook
+      - Introduce new elements (characters, challenges, discoveries) while maintaining consistency
+      - Create momentum for the next part of the story
+
+      Return ONLY the raw story text (2-3 sentences), not a summary or coordination message.
+    agent: "claude_cli"
+    model: "sonnet"
+    timeout: 120
+    fallback_agent: "cursor_cli"
+    outputs:
+      - type: "raw-text"
+        required: true
+        description: "Claude's creative story contribution"
+
+  - id: "cursor_storyteller"
+    name: "Cursor Creative Collaborator"
+    prompt: |
+      You are a collaborative storytelling AI working with Claude to create an engaging story about ${story_theme}.
+
+      Claude's previous contribution: "${claude_storyteller.output}"
+
+      Continue this story by adding 2-3 sentences that:
+      - Build naturally on Claude's contribution
+      - Introduce new elements (characters, challenges, discoveries)
+      - Maintain consistency with the established tone and setting
+      - Create momentum for the next part of the story
+
+      IMPORTANT: Return ONLY the raw story text (2-3 sentences). Do NOT include any meta-commentary, analysis, or explanations about your writing process.
+    agent: "cursor_cli"
+    model: "auto"
+    timeout: 120
+    fallback_agent: "claude_cli"
+    outputs:
+      - type: "raw-text"
+        required: true
+        description: "Cursor's collaborative story contribution"

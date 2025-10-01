@@ -1,0 +1,58 @@
+[tool.poetry]
+name = "workflow-engine"
+version = "0.1.0"
+description = "Generic Agentic Workflow Engine for executing multi-step AI agent workflows"
+authors = ["Development Team"]
+readme = "README.md"
+packages = [{include = "workflow_engine", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pyyaml = "^6.0"
+anthropic = "^0.34.0"
+typing-extensions = "^4.7.1"
+click = "^8.1.7"
+claude-code-sdk = "^0.0.22"
+pydantic = "^2.0"
+psutil = "^5.9.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-asyncio = "^0.21.1"
+pytest-cov = "^4.1.0"
+black = "^23.7.0"
+flake8 = "^6.0.0"
+mypy = "^1.5.1"
+pytest-mock = "^3.11.1"
+
+[tool.poetry.scripts]
+workflow-engine = "workflow_engine.main:cli"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+pythonpath = ["src"]
+addopts = [
+    "--cov=src/workflow_engine",
+    "--cov-report=html",
+    "--cov-report=term-missing",
+    "-v"
+]
+asyncio_mode = "auto"

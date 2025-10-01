@@ -1,0 +1,33 @@
+name: "Multi-Agent Chat Workflow - Claude CLI & Cursor CLI - Interesting World Facts"
+
+inputs:
+  - name: "yaml_file"
+    value: "multi-agent-chat-claude-cli-cursor-cli.yaml"
+    description: "Workflow input parameter (use --yaml_file=value)"
+
+settings:
+  execution_mode: "loop"
+  max_iterations: 5
+  max_duration: 600
+  max_duration_type: "seconds"
+
+steps:
+  - id: "claude_cli_fact_sharer"
+    name: "Claude CLI Shares Interesting Fact"
+    prompt: "Share one fascinating and lesser-known fact about our world (science, history, nature, culture, etc.). Keep it engaging and conversational. If this isn't the first exchange, reference or build upon the previous fact from Cursor: {cursor_cli_fact_sharer.output}. Make it 2-3 sentences."
+    agent: "claude_cli"
+    model: "haiku"
+    outputs:
+      - type: "raw-text"
+        required: true
+        description: "Claude CLI's interesting world fact"
+
+  - id: "cursor_cli_fact_sharer"
+    name: "Cursor CLI Shares Interesting Fact"
+    prompt: "Share one fascinating and lesser-known fact about our world (science, history, nature, culture, etc.). Build upon or relate to Claude CLI's fact: {claude_cli_fact_sharer.output}. Keep it engaging and conversational. Make it 2-3 sentences."
+    agent: "cursor_cli"
+    model: "auto"
+    outputs:
+      - type: "raw-text"
+        required: true
+        description: "Cursor CLI's interesting world fact"
